@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -49,11 +49,14 @@ export function LineReveal({
   /** With animateOnMount: hold the lines hidden until true. */
   play?: boolean;
 }) {
-  const trigger = animateOnMount
-    ? { animate: { y: play ? "0%" : "110%" } }
-    : { whileInView: { y: "0%" }, viewport: { once: true, margin: "0px 0px -10% 0px" } };
+  // Watch the (unclipped) heading itself: the line spans start pushed out of their clipping
+  // wrappers, so observing them directly can never report "in view".
+  const ref = useRef<HTMLHeadingElement>(null);
+  const seen = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
+  const show = animateOnMount ? play : seen;
+  const trigger = { animate: { y: show ? "0%" : "110%" } };
   return (
-    <Tag className={className}>
+    <Tag ref={ref} className={className}>
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em]">
           <motion.span
@@ -95,7 +98,7 @@ function Word({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
+  const opacity = useTransform(progress, range, [0.38, 1]);
   return (
     <>
       <motion.span style={{ opacity }}>{children}</motion.span>{" "}

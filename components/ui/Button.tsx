@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, type ReactNode, type MouseEvent } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-type Variant = "primary" | "secondary" | "dark";
+type Variant = "primary" | "secondary" | "dark" | "outlineDark" | "outlineLight";
 
 const styles: Record<Variant, string> = {
   // Brief: primary bg #D6B779 / text #080808, hover #E9D5A8
@@ -14,6 +14,9 @@ const styles: Record<Variant, string> = {
     "border border-gold text-gold hover:bg-gold hover:text-ink",
   // Used on the gold CTA band
   dark: "bg-ink text-gold-light hover:bg-ink-2 hover:text-white",
+  // Outline for light / gold backgrounds
+  outlineDark: "border border-ink text-ink hover:bg-ink hover:text-gold-light",
+  outlineLight: "border border-ivory text-ivory hover:bg-ivory hover:text-ink",
 };
 
 type Props = {

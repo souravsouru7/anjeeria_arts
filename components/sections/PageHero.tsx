@@ -83,7 +83,7 @@ export function PageHero({
         />
         {lede && (
           <motion.p
-            className={`mt-8 max-w-xl text-lg font-light leading-relaxed ${dark ? "text-white/65" : "text-muted"}`}
+            className={`mt-8 max-w-xl text-lg font-light leading-relaxed ${dark ? "text-white/78" : "text-muted"}`}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.65 }}

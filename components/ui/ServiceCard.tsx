@@ -67,12 +67,12 @@ export function ServiceCard({
           >
             {service.title}
           </h3>
-          <p className="mt-4 max-w-sm text-[0.95rem] font-light leading-relaxed text-white/60">
+          <p className="mt-4 max-w-sm text-[0.95rem] font-light leading-relaxed text-white/75">
             {service.description}
           </p>
           <Link
             href={`/contact?service=${service.slug}`}
-            className="mt-7 inline-flex items-center gap-2 text-[0.72rem] font-mono font-medium uppercase tracking-[0.15em] text-gold transition-colors hover:text-gold-light"
+            className="mt-7 inline-flex items-center gap-2 text-[0.78rem] font-mono font-medium uppercase tracking-[0.15em] text-gold transition-colors hover:text-gold-light"
           >
             Enquire Now
             <svg aria-hidden width="14" height="10" viewBox="0 0 14 10" className="transition-transform duration-500 group-hover:translate-x-1">

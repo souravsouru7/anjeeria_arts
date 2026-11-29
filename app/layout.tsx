@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { site } from "@/lib/site";
 
 const display = Cormorant_Garamond({
@@ -15,6 +16,7 @@ const display = Cormorant_Garamond({
   display: "swap",
 });
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const heavy = Archivo({ subsets: ["latin"], weight: ["800"], variable: "--font-archivo", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -38,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${heavy.variable}`}>
       <body>
         <a
           href="#main"
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <div aria-hidden className="grain" />
+        <WhatsAppButton />
         <Cursor />
       </body>
     </html>

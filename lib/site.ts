@@ -14,7 +14,9 @@ export const site = {
   address: "House No. 112, Phase No. 2, Kamalapur Colony, Yousufguda, Hyderabad",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent("Kamalapur Colony, Yousufguda, Hyderabad"),
+    encodeURIComponent(
+      "House No. 112, Phase No. 2, Kamalapur Colony, Yousufguda, Hyderabad, Telangana",
+    ),
 };
 
 export const nav = [

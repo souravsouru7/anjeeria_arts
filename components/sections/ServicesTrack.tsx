@@ -15,7 +15,7 @@ function Heading() {
         className="h2 text-white"
         lines={["Seven ways we put", <span key="b">your brand <em className="accent">in motion.</em></span>]}
       />
-      <p className="mt-6 max-w-sm text-white/55">
+      <p className="mt-6 max-w-sm text-white/75">
         Video-led promotion and social content, planned around your brand and made for the
         platforms where your audience spends its time.
       </p>
@@ -67,7 +67,7 @@ export function ServicesTrack() {
             <div className="relative h-px bg-white/10">
               <motion.div style={{ scaleX: bar }} className="absolute inset-0 origin-left bg-gold" />
             </div>
-            <div className="mt-3 flex justify-between text-[0.68rem] font-mono font-medium uppercase tracking-[0.19em] text-white/35">
+            <div className="mt-3 flex justify-between text-[0.74rem] font-mono font-medium uppercase tracking-[0.19em] text-white/70">
               <span>01</span>
               <span>07</span>
             </div>

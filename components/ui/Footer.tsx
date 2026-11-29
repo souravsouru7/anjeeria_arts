@@ -16,7 +16,7 @@ export function Footer() {
               height={521}
               className="h-20 w-auto"
             />
-            <p className="mt-7 max-w-xs text-[0.95rem] font-light leading-relaxed text-white/60">
+            <p className="mt-7 max-w-xs text-[0.95rem] font-light leading-relaxed text-white/75">
               A creative digital agency producing promotional videos, reels and digital
               content that help brands stand out.
             </p>
@@ -42,7 +42,7 @@ export function Footer() {
                 <li key={s.slug}>
                   <Link
                     href={`/contact?service=${s.slug}`}
-                    className="text-[0.92rem] text-white/60 transition-colors hover:text-gold"
+                    className="text-[0.92rem] text-white/75 transition-colors hover:text-gold"
                   >
                     {s.title}
                   </Link>
@@ -69,7 +69,7 @@ export function Footer() {
                   WhatsApp
                 </a>
               </li>
-              <li className="pt-2 text-white/50">{site.address}</li>
+              <li className="pt-2 text-white/72">{site.address}</li>
             </ul>
           </div>
         </div>
@@ -85,8 +85,13 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/[0.07]">
-        <div className="container-x flex flex-col gap-2 py-7 text-xs tracking-wide text-white/40 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} ANJEERA ARTS. All rights reserved.</p>
+        <div className="container-x flex flex-col gap-2 pb-20 pt-7 text-xs md:pb-7 tracking-wide text-white/70 md:flex-row md:justify-between">
+          <p>
+            © {new Date().getFullYear()} ANJEERA ARTS. All rights reserved.{" "}
+            <Link href="/privacy" className="ml-2 underline decoration-white/20 underline-offset-4 hover:text-gold">
+              Privacy Policy
+            </Link>
+          </p>
           <p className="font-display text-base italic text-gold-deep">ANJEERA ARTS • {site.tagline}</p>
         </div>
       </div>

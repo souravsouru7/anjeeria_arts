@@ -30,6 +30,21 @@ const approach = [
   },
 ];
 
+const pillars = [
+  {
+    title: "Creative Video Production",
+    body: "Brand films, product videos, corporate stories and reels, from concept and script to shoot, edit and final delivery.",
+  },
+  {
+    title: "Digital Promotions",
+    body: "Social-first content, influencer collaborations and campaigns planned for Instagram, YouTube and the platforms your audience uses.",
+  },
+  {
+    title: "Brand Storytelling",
+    body: "A clear idea behind every piece, so your content says who you are and gives people a reason to remember you.",
+  },
+];
+
 const principles = [
   { title: "Story before spectacle", body: "Good visuals serve a clear message. The idea always comes first." },
   { title: "Made for the screen", body: "Vertical, square or widescreen, every piece is framed for where it will play." },
@@ -52,7 +67,7 @@ export default function AboutPage() {
           <div className="md:col-span-9">
             <ScrollWords
               className="font-display text-[2rem] font-light leading-[1.15] tracking-[-0.015em] md:text-[3.1rem]"
-              text="ANJEERA ARTS is a creative digital agency focused on video promotion and digital content. We help brands introduce themselves, launch products and stay visible online through films, reels and campaigns built around a clear idea."
+              text="ANJEERA ARTS is a creative digital agency in Hyderabad. We produce promotional videos and digital content that help brands introduce themselves, launch products and stay visible online, through films, reels and campaigns built around a clear idea."
             />
             <div className="mt-12 grid gap-8 text-muted md:grid-cols-2">
               <Reveal>
@@ -73,13 +88,32 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="bg-ink pt-28 md:pt-40">
+        <div className="container-x">
+          <Reveal>
+            <p className="eyebrow mb-6">What we do</p>
+          </Reveal>
+          <div className="grid gap-5 md:grid-cols-3">
+            {pillars.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.08}>
+                <div className="h-full rounded-[10px] border border-white/[0.06] bg-charcoal p-8 md:p-9">
+                  <span className="font-mono text-xs tracking-[0.14em] text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-8 font-display text-[1.9rem] font-normal leading-[1.05] text-white">{p.title}</h3>
+                  <p className="mt-4 text-[0.95rem] font-light leading-relaxed text-white/75">{p.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-ink py-28 md:py-40">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-36">
               <p className="eyebrow mb-6">Our approach</p>
               <LineReveal className="h2" lines={["From first idea", <em key="b" className="accent">to final frame.</em>]} />
-              <p className="mt-6 max-w-xs text-white/55">
+              <p className="mt-6 max-w-xs text-white/75">
                 A simple, transparent process so you always know what is happening and why.
               </p>
             </div>
@@ -95,7 +129,7 @@ export default function AboutPage() {
                     </span>
                     <div>
                       <h3 className="font-display text-4xl font-light tracking-[-0.01em] md:text-[3.2rem] md:leading-none">{step.title}</h3>
-                      <p className="mt-4 max-w-md text-white/60">{step.body}</p>
+                      <p className="mt-4 max-w-md text-white/75">{step.body}</p>
                     </div>
                   </div>
                 </Reveal>

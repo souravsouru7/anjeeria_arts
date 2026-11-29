@@ -6,14 +6,15 @@ const allowedServices = [...services.map((s) => s.title), "Not sure yet"];
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(80),
-  contact: z
+  phone: z
+    .string()
+    .trim()
+    .refine((v) => /^\+?[\d\s()-]{8,18}$/.test(v), "Please enter a valid phone number."),
+  email: z
     .string()
     .trim()
     .max(120)
-    .refine(
-      (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^\+?[\d\s()-]{8,18}$/.test(v),
-      "Please enter a valid phone number or email address.",
-    ),
+    .refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Please enter a valid email address."),
   service: z.string().refine((v) => allowedServices.includes(v), "Please choose a service."),
   message: z.string().trim().min(10, "Please add a little more detail to your message.").max(2000),
   website: z.string().optional(), // honeypot
@@ -68,20 +69,20 @@ export async function POST(req: Request) {
 
   const to = process.env.CONTACT_TO || "anjeeraarts86@gmail.com";
   const from = process.env.CONTACT_FROM || "Anjeera Arts Website <onboarding@resend.dev>";
-  const isEmail = data.contact.includes("@");
-
+  
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from,
       to: [to],
-      reply_to: isEmail ? data.contact : undefined,
+      reply_to: data.email || undefined,
       subject: `New enquiry: ${data.service} — ${data.name}`,
       html: `
         <h2 style="font-family:sans-serif">New website enquiry</h2>
         <p style="font-family:sans-serif"><b>Name:</b> ${esc(data.name)}<br/>
-        <b>Phone / Email:</b> ${esc(data.contact)}<br/>
+        <b>Phone:</b> ${esc(data.phone)}<br/>
+        <b>Email:</b> ${esc(data.email || "Not given")}<br/>
         <b>Service:</b> ${esc(data.service)}</p>
         <p style="font-family:sans-serif;white-space:pre-wrap">${esc(data.message)}</p>`,
     }),

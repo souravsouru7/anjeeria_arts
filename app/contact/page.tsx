@@ -77,7 +77,7 @@ export default function ContactPage() {
                     <span className="eyebrow">{c.label}</span>
                   </span>
                   <span className="mt-10 break-all font-display text-[1.65rem] font-normal leading-tight">{c.value}</span>
-                  <span className="mt-6 inline-flex items-center gap-2 text-[0.72rem] font-mono font-medium uppercase tracking-[0.15em] text-gold-deep transition-colors group-hover:text-ink">
+                  <span className="mt-6 inline-flex items-center gap-2 text-[0.78rem] font-mono font-medium uppercase tracking-[0.15em] text-gold-deep transition-colors group-hover:text-ink">
                     {c.cta}
                     <svg aria-hidden width="14" height="10" viewBox="0 0 14 10" className="transition-transform duration-500 group-hover:translate-x-1">
                       <path d="M0 5h12M8 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.4" />
@@ -104,9 +104,9 @@ export default function ContactPage() {
                     href={site.mapsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-block text-[0.72rem] font-mono font-medium uppercase tracking-[0.15em] text-gold-deep underline decoration-gold/50 underline-offset-4 hover:text-ink"
+                    className="mt-4 inline-block text-[0.78rem] font-mono font-medium uppercase tracking-[0.15em] text-gold-deep underline decoration-gold/50 underline-offset-4 hover:text-ink"
                   >
-                    View area on Google Maps
+                    View on Google Maps
                   </a>
                 </div>
               </Reveal>

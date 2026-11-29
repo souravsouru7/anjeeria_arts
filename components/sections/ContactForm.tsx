@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { services, site } from "@/lib/site";
@@ -90,9 +91,15 @@ export function ContactForm() {
               <input id="name" name="name" required maxLength={80} placeholder="Name" autoComplete="name" className={field} />
               <label htmlFor="name" className={label}>Name</label>
             </div>
-            <div className="relative">
-              <input id="contact" name="contact" required maxLength={120} placeholder="Phone or Email" autoComplete="email" className={field} />
-              <label htmlFor="contact" className={label}>Phone or Email</label>
+            <div className="grid gap-8 sm:grid-cols-2">
+              <div className="relative">
+                <input id="phone" name="phone" type="tel" required maxLength={18} placeholder="Phone" autoComplete="tel" inputMode="tel" className={field} />
+                <label htmlFor="phone" className={label}>Phone</label>
+              </div>
+              <div className="relative">
+                <input id="email" name="email" type="email" maxLength={120} placeholder="Email" autoComplete="email" className={field} />
+                <label htmlFor="email" className={label}>Email (optional)</label>
+              </div>
             </div>
             <div className="relative">
               <label htmlFor="service" className="block text-xs font-mono font-medium uppercase tracking-[0.14em] text-gold-deep">
@@ -139,6 +146,14 @@ export function ContactForm() {
                 </a>
               </p>
             </div>
+
+            <p className="text-xs leading-relaxed text-muted">
+              We use these details only to reply to your enquiry. See our{" "}
+              <Link href="/privacy" className="underline decoration-gold underline-offset-4 hover:text-ink">
+                Privacy Policy
+              </Link>
+              .
+            </p>
 
             <AnimatePresence>
               {status.kind === "error" && (

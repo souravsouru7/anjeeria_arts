@@ -39,13 +39,15 @@ export function Header() {
         initial={{ y: -24, opacity: 0 }}
         animate={show ? { y: 0, opacity: 1 } : { y: -24, opacity: 0 }}
         transition={{ duration: 1, ease, delay: pathname === "/" ? 0.25 : 0.2 }}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-500 ${
-          scrolled || open
-            ? "border-b border-white/[0.06] bg-ink-2/95 py-3"
-            : "border-b border-transparent bg-ink py-5"
-        }`}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4"
       >
-        <div className="container-x flex items-center justify-between">
+        <div
+          className={`pointer-events-auto mx-auto flex max-w-[1240px] items-center justify-between rounded-full border py-1.5 pl-5 pr-1.5 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-500 md:py-2 md:pl-7 md:pr-2 ${
+            scrolled || open
+              ? "border-white/[0.08] bg-ink/90 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.7)]"
+              : "border-white/[0.06] bg-ink/80"
+          }`}
+        >
           <Link href="/" aria-label={`${site.name} — Home`} className="relative z-10 block">
             <Image
               src="/brand/anjeera-logo.png"
@@ -53,12 +55,12 @@ export function Header() {
               width={1059}
               height={521}
               priority
-              className={`w-auto transition-[height] duration-500 ${scrolled ? "h-10" : "h-12 md:h-14"}`}
+              className="h-9 w-auto md:h-10"
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
-            <ul className="flex items-center gap-9">
+          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+            <ul className="flex items-center gap-8">
               {nav.map((item) => (
                 <li key={item.href} className="relative">
                   <Link
@@ -79,7 +81,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <Button href="/contact" className="!px-5 !py-3">
+            <Button href="/contact" className="!rounded-full !px-5 !py-3">
               Let&apos;s Talk
             </Button>
           </nav>

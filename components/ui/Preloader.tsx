@@ -272,7 +272,7 @@ export function Preloader() {
         </div>
 
         {/* HUD: top */}
-        <div className="absolute inset-x-0 top-5 flex items-center justify-between px-5 text-[0.62rem] font-mono font-medium uppercase tracking-[0.2em] md:top-8 md:px-10 md:text-[0.68rem]">
+        <div className="absolute inset-x-0 top-5 flex items-center justify-between px-5 text-[0.62rem] font-mono font-medium uppercase tracking-[0.2em] md:top-8 md:px-10 md:text-[0.74rem]">
           <span className="flex items-center gap-2.5 text-white/70">
             <span className={`h-1.5 w-1.5 rounded-full ${locked ? "bg-gold" : "animate-pulse bg-[#c0533a]"}`} />
             {locked ? "Action" : "Rec"}
@@ -282,14 +282,14 @@ export function Preloader() {
 
         {/* HUD: bottom */}
         <div className="absolute inset-x-0 bottom-5 flex items-end justify-between px-5 md:bottom-8 md:px-10">
-          <div className="text-[0.62rem] font-mono font-medium uppercase tracking-[0.2em] text-white/45 md:text-[0.68rem]">
+          <div className="text-[0.62rem] font-mono font-medium uppercase tracking-[0.2em] text-white/70 md:text-[0.74rem]">
             <span className="block text-gold-deep">Ideas into impact</span>
-            <span ref={tcTxt} className="mt-1.5 block font-mono tabular-nums tracking-[0.12em] text-white/60">
+            <span ref={tcTxt} className="mt-1.5 block font-mono tabular-nums tracking-[0.12em] text-white/75">
               00:00:00:00
             </span>
           </div>
           <div className="text-right">
-            <span className="block text-[0.62rem] font-mono font-medium uppercase tracking-[0.2em] text-white/45 md:text-[0.68rem]">
+            <span className="block text-[0.62rem] font-mono font-medium uppercase tracking-[0.2em] text-white/70 md:text-[0.74rem]">
               {locked ? "Focus locked" : "Pulling focus"}
             </span>
             <span className="mt-1 flex items-baseline justify-end gap-1 font-mono font-light tabular-nums text-gold-light">
